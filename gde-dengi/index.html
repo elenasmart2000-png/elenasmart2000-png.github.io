@@ -178,7 +178,7 @@ details p{margin:6px 0}
 @media(max-width:860px){
 main{max-width:610px;width:92%}header{margin:0 0 5px;align-items:flex-start}h1{font-size:clamp(29px,7.3vw,40px)}h1 em{display:block;width:fit-content}
 .layout{display:flex;flex-direction:column}.stage{width:min(100%,365px,41vh);min-width:270px}
-.panel{display:contents}.note{order:1;min-height:0;width:100%;margin:1px 0 10px;padding-left:12px}.ledger{order:2;width:100%}
+.panel{display:contents}main:not(.explaining) .panel>.note{order:3;margin-top:12px}.note{order:1;min-height:0;width:100%;margin:1px 0 10px;padding-left:12px}.ledger{order:2;width:100%}
 .entry{font-size:clamp(14px,4vw,18px);min-height:45px}.entry strong{font-size:clamp(17px,5vw,22px)}
 .note h2{font-size:18px;margin:3px 0}.note p,.experiment p{font-size:14px}.note .meta{font-size:12px}
 .experiment,details{margin-left:0;margin-right:0}#reset{padding:9px;gap:0}#reset span{display:none}
@@ -1392,7 +1392,7 @@ main #checkOwn[open] summary{flex-direction:row;align-items:center;justify-conte
 }
 @media(max-width:360px){#checkOwn .glassCheck{font-size:15px;gap:5px}#checkOwn[open] .ask{font-size:16px}}
 
-.ownsum .startLine{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid #ffffff50;padding-bottom:10px;margin-bottom:10px}.ownsum #initialCash{font-size:20px;margin:0}#answer div{margin-top:5px}@media(min-width:861px){main:not(.explaining) .layout .panel{display:flex;flex-direction:column;justify-content:center}main:not(.explaining) .panel>.note{order:-1;margin:0 0 14px}main #checkOwn summary{margin-left:auto;width:49%;gap:12px}#checkOwn .glassCheck{padding-inline:13px;font-size:clamp(14px,1.4vw,16px)}#checkOwn .ask{font-size:clamp(18px,1.84vw,24px)}}@media(min-width:861px) and (max-width:970px){main #checkOwn summary{gap:7px}#checkOwn .glassCheck{gap:4px;padding-inline:7px}#checkOwn .ask{font-size:17px}}.own .ownsum #initialCash,.own .ownsum #estimate,.own .ownsum #closing{font-family:inherit;font-size:20px;font-weight:700}.own #change .negativeCash{color:#bc1530;font-weight:700}.own #closing.negativeCash,.own #shortSum .negativeCash{color:#ff9994;font-weight:700}.own .ownsum #cashTitle{margin:0 0 10px;color:inherit;font-size:20px;font-weight:700}#cashQuestion{margin-top:8px;line-height:1.35}#calcSign{container-type:inline-size;width:100%;margin:0 auto 0 0}
+.ownsum .startLine{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:1px solid #ffffff50;padding-bottom:10px;margin-bottom:10px}.ownsum #initialCash{font-size:20px;margin:0}#answer div{margin-top:5px}@media(min-width:861px){main:not(.explaining) .layout .panel{display:flex;flex-direction:column;justify-content:center}main:not(.explaining) .panel>.note{order:3;margin:14px 0 0}main #checkOwn summary{margin-left:auto;width:49%;gap:12px}#checkOwn .glassCheck{padding-inline:13px;font-size:clamp(14px,1.4vw,16px)}#checkOwn .ask{font-size:clamp(18px,1.84vw,24px)}}@media(min-width:861px) and (max-width:970px){main #checkOwn summary{gap:7px}#checkOwn .glassCheck{gap:4px;padding-inline:7px}#checkOwn .ask{font-size:17px}}.own .ownsum #initialCash,.own .ownsum #estimate,.own .ownsum #closing{font-family:inherit;font-size:20px;font-weight:700}.own #change .negativeCash{color:#bc1530;font-weight:700}.own #closing.negativeCash,.own #shortSum .negativeCash{color:#ff9994;font-weight:700}.own .ownsum #cashTitle{margin:0 0 10px;color:inherit;font-size:20px;font-weight:700}#cashQuestion{margin-top:8px;line-height:1.35}#calcSign{container-type:inline-size;width:100%;margin:0 auto 0 0}
 #calcSign .byElena{justify-content:flex-start;flex-wrap:nowrap;gap:4px;white-space:nowrap;letter-spacing:-.02em;font-size:clamp(11px,3.55cqw,14px)}
 #calcSign .signed{min-height:34px;font-size:clamp(12px,4cqw,16px);gap:4px}
 #calcSign .signed svg{width:1em}
@@ -1789,7 +1789,7 @@ function cancelFlights(){
 function select(k){
  if(comparing){if(k!=='supplier') explain(k);return}
  const fresh=!shown.has(k);if(fresh)fly(k);
- shown.add(k);active=k;paint();
+ shown.add(k);active=k;paint(); if(!fresh||shown.size<3){const y=scrollY;setTimeout(()=>{if(page!==2||active!==k||dialog.open||Math.abs(scrollY-y)>5)return;const note=$('.panel > .note');if(note.getBoundingClientRect().bottom>innerHeight)note.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'})},fresh&&!reduced()?1150:0)}
  if(fresh)$('.entry[data-key="'+k+'"] strong').classList.add('appear');
  if(fresh&&shown.size===3) {
   setTimeout(()=>{
